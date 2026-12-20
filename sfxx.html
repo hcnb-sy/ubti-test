@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>斯凤小学</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Roboto,sans-serif;background:#f8f5f0;text-align:center;padding:20px;margin:0;color:#2d2d2d}
+.container{max-width:1100px;margin:0 auto;background:#fffdf9;border-radius:32px;box-shadow:0 12px 30px rgba(0,0,0,.1);padding:25px 20px 35px;border:1px solid #f0e2d0}
+h1{font-size:26px;margin:5px 0 15px;letter-spacing:2px;color:#b45f3b}
+.rules-box{background:#fdf6ee;border-radius:24px;padding:16px 22px;margin:16px 0 22px;text-align:left;font-size:14.5px;line-height:1.9;color:#4a3729;border:1.5px dashed #d9c6b0}
+.rules-box b{color:#b45f3b}
+.password-area{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px 0 25px}
+input,button,select{font-size:16px;padding:10px 20px;border-radius:60px;border:1.5px solid #d9c6b0;font-family:inherit}
+input{width:260px;background:#fff;text-align:center;outline:none}
+select{padding:8px 16px;background:#fff;cursor:pointer}
+button{background:#e7d9cb;border:none;color:#3e2e22;font-weight:600;cursor:pointer;box-shadow:0 3px 0 #bbaa99;padding:10px 22px}
+button:active{box-shadow:0 1px 0 #bbaa99;transform:translateY(2px)}
+button:disabled{opacity:.6;transform:translateY(2px);pointer-events:none}
+.grade-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:25px 0 10px}
+.grade-card{background:#fefaf5;border-radius:28px;padding:18px 15px 15px;box-shadow:0 5px 0 #e2d2c0;border:1px solid #eadccc;flex:1 1 280px;max-width:320px;text-align:left;display:flex;flex-direction:column}
+.grade-title{font-size:20px;font-weight:700;color:#8b5e3c;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed #eddccb;padding-bottom:5px}
+.leader-name{font-size:15px;font-weight:400;color:#6b4f38}
+.stat-row{font-size:15px;margin:6px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.stat-item{background:#f3ebe2;padding:3px 12px;border-radius:40px;white-space:nowrap}
+.count-badge{background:#d9c6b0;color:#2e1e12;font-weight:700;padding:2px 12px;border-radius:40px;font-size:16px;margin-left:6px}
+.btn-small{padding:6px 16px;font-size:14px;border-radius:40px;background:#f0e3d6;box-shadow:0 2px 0 #bba48b;border:1px solid #dacbbc;font-weight:500;margin:4px 4px 0 0;cursor:pointer}
+.btn-checkin{background:#c4a484;color:#fff9f0;box-shadow:0 3px 0 #8f6f55;border:none;font-weight:600;padding:7px 14px}
+.btn-checkin:disabled{background:#b9a38e;box-shadow:0 1px 0 #7e6852;opacity:.8}
+.today-fight{background:#f2e3d5;border-radius:40px;padding:12px 18px;margin:20px 0 10px;font-size:17px;display:flex;flex-wrap:wrap;justify-content:center;gap:20px;align-items:center}
+.today-fight span{background:#fff3e8;padding:5px 18px;border-radius:30px}
+.footnote{font-size:13px;color:#927a66;margin-top:20px;border-top:1px dashed #e4d3c2;padding-top:15px}
+.content-message{font-size:20px;color:#b13e3e;margin:15px 0 5px;font-weight:500;min-height:30px}
+.admin-panel{background:#f3e7dc;border-radius:28px;padding:18px 15px;margin:20px 0 10px;border:2px dashed #c4a484}
+.admin-panel h2{margin:0 0 12px;font-size:22px;color:#8b5e3c}
+.admin-panel h3{margin:18px 0 8px;font-size:18px;color:#7d5f47}
+.admin-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px}
+.admin-btn{background:#dac5b0;box-shadow:0 3px 0 #a88b72;font-weight:600;font-size:14px;padding:8px 16px;border:none;border-radius:40px;cursor:pointer;color:#2f1f13;white-space:nowrap}
+.admin-btn.people{background:#b8d9b0;box-shadow:0 3px 0 #7ea874}
+.admin-btn.rep{background:#f0d9a8;box-shadow:0 3px 0 #c4a668}
+.admin-btn.money{background:#b8cfe0;box-shadow:0 3px 0 #7a9bb5}
+.admin-btn.negative{background:#e0b8b8;box-shadow:0 3px 0 #b57a7a}
+.admin-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px;margin:8px 0;font-size:15px}
+.admin-row label{font-weight:600;color:#6b4f38}
+.admin-row select,.admin-row input{padding:6px 14px;border-radius:40px;border:1.5px solid #d9c6b0}
+.admin-row input{width:160px;text-align:left}
+.confirm-btn{background:#c4a484;color:#fff9f0;box-shadow:0 3px 0 #8f6f55;border:none;padding:8px 24px;font-weight:600}
+.shop-panel{background:#fef7e9;border-radius:28px;padding:18px 15px;margin:20px 0 10px;border:2px solid #e6c8a8;box-shadow:0 6px 0 #e0cbb8}
+.shop-panel h2{margin:0 0 12px;font-size:22px;color:#b45f3b;display:flex;align-items:center;justify-content:center;gap:10px}
+.shop-item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:#fffaf2;border-radius:40px;padding:10px 20px;margin:10px 0;border:1px solid #f0ddcc}
+.shop-info{display:flex;gap:20px;font-size:17px;align-items:center}
+.shop-info .price{color:#b45f3b;font-weight:700}
+.inventory-badge{background:#e7d9cb;padding:4px 14px;border-radius:30px;font-weight:600;color:#4a3729}
+.btn-shop{background:#c4a484;color:#fff;box-shadow:0 3px 0 #8f6f55;border:none;padding:8px 20px;border-radius:40px;font-weight:600;cursor:pointer}
+.btn-shop:disabled{opacity:.5;pointer-events:none}
+.war-selector{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:15px;margin-top:10px;padding-top:12px;border-top:1px dashed #dac5b0}
+.war-selector select{min-width:130px}
+.btn-war{background:#b8cfe0;box-shadow:0 3px 0 #7a9bb5;color:#2f1f13;padding:8px 26px;border-radius:40px;font-weight:700}
+.btn-war:disabled{opacity:.5;pointer-events:none}
+.roster-panel{margin-top:10px;padding-top:10px;border-top:1px dashed #e0d0c0;text-align:left}
+.roster-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.roster-row label{font-weight:600;color:#6b4f38;width:65px;flex-shrink:0}
+.roster-row input{width:140px;padding:5px 12px;font-size:14px;border-radius:30px}
+.roster-row button{padding:4px 14px;font-size:13px;border-radius:30px;background:#dac5b0;box-shadow:0 2px 0 #a88b72;border:none;font-weight:600}
+.minion-tag{display:inline-flex;align-items:center;gap:4px;background:#f0e3d6;padding:2px 10px;border-radius:30px;font-size:13px;margin:2px 4px 2px 0}
+.minion-tag .remove-minion{cursor:pointer;color:#b13e3e;font-weight:700;padding:0 2px}
+.war-log{background:#fff8f0;border-radius:24px;padding:15px 20px;margin:20px 0 10px;border:1.5px solid #e6c8a8;text-align:left}
+.war-log h3{margin:0 0 10px;font-size:18px;color:#8b5e3c;display:flex;align-items:center;gap:8px}
+.war-log-list{list-style:none;padding:0;margin:0}
+.war-log-list li{padding:8px 12px;background:#fef7ee;border-radius:16px;margin-bottom:6px;font-size:14.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid #f0ddcc}
+.war-log-list li .war-time{color:#927a66;font-size:12.5px;margin-left:auto;white-space:nowrap}
+.war-log-empty{color:#927a66;font-size:14px;text-align:center;padding:12px}
+.admin-war-edit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px dashed #e0d0c0}
+.admin-war-edit select{min-width:100px}
+.winner-tag{font-weight:700;padding:2px 10px;border-radius:30px;font-size:12px}
+.winner-attacker{background:#d4edda;color:#155724}
+.winner-defender{background:#f8d7da;color:#721c24}
+.winner-none{background:#e2e3e5;color:#383d41}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🏫 斯凤小学</h1>
+
+  <div class="rules-box">
+    <b>📜 斯凤小学 · 生存规则</b><br>
+    1. 在这里面你可以做任务给自己的年级增涨人数。<br>
+    2. 老母每天都会给你2元，可以买辣条、棒棒糖、纹身贴、大辣片。<br>
+    3. 每天都会随机抽选两个年级争斗，还想打只能买大辣片（年级人数多的一方胜率更大，全由代码决定）。<br>
+    4. 每天随机抽取两人上厕所（由代码决定），被人偷拍会掉声望。<br>
+    5. 只有六个年级龙头，被站满了只能去某个年级当小弟。<br>
+    6. 小弟1点声望可带5人（可以分两次打，增加胜率）。<br>
+    7. 小弟声望过12可以发动叛变，获胜可当本年级龙头。<br>
+    8. 打斗胜利方可向失败方提条件（不能太过份）。<br>
+    9. 打斗只能叫一个人帮一个人帮你（小弟无限制）。<br>
+    10.(最重要)你要对你的年级进行 购买物品 宣战 签到 都必须先到输入框输入你的年级密码点进入才可以进行这些操作。
+  </div>
+
+  <div class="password-area">
+    <input id="pwd" type="text" placeholder="请输入密码" autocomplete="off">
+    <button onclick="check()">进入</button>
+  </div>
+  <div id="content" class="content-message"></div>
+
+  <div id="adminPanel" class="admin-panel" style="display:none">
+    <h2>🔧 管理员操作</h2>
+    <div class="admin-buttons" id="adminButtons"></div>
+    <h3>👑 设置龙头与小弟</h3>
+    <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:6px">
+      <div class="admin-row" style="justify-content:center">
+        <label>选择年级：</label>
+        <select id="rosterGradeSelect" onchange="loadRoster()">
+          <option value="0">1年级</option><option value="1">2年级</option><option value="2">3年级</option>
+          <option value="3">4年级</option><option value="4">5年级</option><option value="5">6年级</option>
+        </select>
+      </div>
+      <div id="rosterEditor" class="roster-panel" style="background:#fefaf5;border-radius:20px;padding:10px 15px;margin-top:6px"></div>
+    </div>
+    <h3>⚔️ 设置每日打斗</h3>
+    <div class="admin-row">
+      <label>攻方：</label><select id="attackGrade"></select>
+      <label>守方：</label><select id="defendGrade"></select>
+      <label>胜利方：</label><select id="winnerGrade"></select>
+      <label>战斗地点：</label><select id="battleLocation"><option value="无">无</option><option value="厕所">厕所</option><option value="校门口">校门口</option></select>
+    </div>
+    <h3>🚽 设置尿急</h3>
+    <div class="admin-row"><label>尿急年级：</label><select id="peeGrade"></select></div>
+    <div class="admin-row" style="margin-top:12px">
+      <button class="confirm-btn" onclick="applyFight()">✅ 应用打斗与尿急设置</button>
+    </div>
+    <h3>📜 管理宣战记录胜负</h3>
+    <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:6px">
+      <div id="adminWarLogEditor" class="roster-panel" style="background:#fefaf5;border-radius:20px;padding:10px 15px"></div>
+    </div>
+  </div>
+
+  <div id="shopPanel" class="shop-panel" style="display:none">
+    <h2>🏪 小卖铺 · <span id="shopGradeName">年级</span></h2>
+    <div class="shop-item">
+      <div class="shop-info"><span>🌶️ 大辣片</span><span class="price">💰 2元</span><span class="inventory-badge" id="inventorySpicy">库存：0</span></div>
+      <button id="buySpicyBtn" class="btn-shop" onclick="buyItem('spicy')">购买</button>
+    </div>
+    <div class="shop-item">
+      <div class="shop-info"><span>🍭 棒棒糖</span><span class="price">💰 1元</span><span class="inventory-badge" id="inventoryCandy">库存：0</span></div>
+      <button id="buyCandyBtn" class="btn-shop" onclick="buyItem('candy')">购买</button>
+    </div>
+    <div class="shop-item">
+      <div class="shop-info"><span>🩹 纹身贴</span><span class="price">💰 1元</span><span class="inventory-badge" id="inventoryTattoo">库存：0</span></div>
+      <button id="buyTattooBtn" class="btn-shop" onclick="buyItem('tattoo')">购买</button>
+    </div>
+    <div class="war-selector">
+      <label style="font-weight:600;color:#6b4f38">⚔️ 使用大辣片宣战：</label>
+      <select id="targetGradeSelect"><option value="">-- 选择目标年级 --</option></select>
+      <button id="declareWarBtn" class="btn-war" onclick="declareWar()">宣战</button>
+    </div>
+    <div style="font-size:13px;color:#927a66;margin-top:8px">⚠️ 宣战后：自己为攻方，目标为守方（不可对自己宣战）</div>
+  </div>
+
+  <div class="grade-grid" id="gradeGrid"></div>
+
+  <div class="today-fight" id="todayFightDisplay">
+    <span id="attackDisplay">⚔️ 攻：无</span>
+    <span id="defendDisplay">🛡️ 守：无</span>
+    <span id="winnerDisplay">🏆 胜利：无</span>
+    <span id="peeDisplay">🚽 尿急：无</span>
+    <span id="locationDisplay">📍 地点：无</span>
+  </div>
+
+  <div class="war-log" id="warLogPanel">
+    <h3>📜 宣战记录（最近7条）</h3>
+    <ul class="war-log-list" id="warLogList"><li class="war-log-empty">暂无宣战记录</li></ul>
+  </div>
+
+  <div class="footnote">
+    👑 管理员 —— 可增减属性、设置龙头小弟、每日打斗、尿急、战斗地点，并管理宣战记录胜负。<br>
+    🏪 登录年级密码后出现小卖铺，可购买辣片、棒棒糖、纹身贴、大辣片，并用大辣片对任意年级宣战。
+  </div>
+</div>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL='https://jztfzyaltnrrpuxcwvex.supabase.co';
+var SUPABASE_KEY='sb_publishable_4Yxb7tLSUq1qRNT4ZAc4gA_mK6wDSnr';
+var sb=null;
+var grades=[];
+var fight={attack:'无',defend:'无',winner:'无',pee:'无',location:'无'};
+var logs=[];
+var currentIdx=null;
+var isAdmin=false;
+var MAX_LOG=7;
+
+function $(id){return document.getElementById(id)}
+
+window.onload=function(){
+  if(typeof supabase==='undefined'){
+    $('content').innerText='❌ Supabase 库加载失败，请检查网络';
+    return;
+  }
+  sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  loadAll();
+  fillSelects();
+  fillAdminWarSelects();
+  setInterval(loadAll,5000);
+};
+
+async function loadAll(){
+  if(!sb) return;
+  var g=await sb.from('grades').select('*').order('id');
+  var f=await sb.from('fight_state').select('*').eq('id',1).single();
+  var l=await sb.from('war_logs').select('*').order('created_at',{ascending:false}).limit(MAX_LOG);
+  if(g.data){
+    grades=g.data.map(function(x){
+      return {id:x.id,name:x.name,leader:x.leader,count:x.count,reputation:x.reputation,money:x.money,
+        spicyCount:x.spicy_count,candyCount:x.candy_count,tattooCount:x.tattoo_count,
+        minions:x.minions||[],nextCheckin:x.next_checkin||0};
+    });
+  }
+  if(f.data) fight={attack:f.data.attack,defend:f.data.defend,winner:f.data.winner,pee:f.data.pee,location:f.data.location};
+  if(l.data) logs=l.data.map(function(x){return {a:x.attacker,d:x.defender,winner:x.winner||'',t:new Date(x.created_at),id:x.id};});
+  renderAllGrades();
+  renderFight();
+  renderLogs();
+  if(isAdmin){
+    renderAdminWarEditor();
+    if($('adminPanel').style.display==='block'){
+      buildAdminBtns();
+    }
+  }
+  if(currentIdx!==null&&!isAdmin) updateShop(currentIdx);
+}
+
+async function check(){
+  var pwd=$('pwd').value.trim(),cd=$('content');
+  cd.innerText='⏳ 正在登录...';
+  try{
+    if(!sb){ cd.innerText='❌ 初始化未完成，请稍后'; return; }
+    $('adminPanel').style.display='none';
+    $('shopPanel').style.display='none';
+    isAdmin=false;currentIdx=null;
+    if(!grades||grades.length===0){ await loadAll(); }
+    var r=await sb.from('login_map').select('role').eq('pwd',pwd).maybeSingle();
+    if(r.error){ cd.innerText='❌ Supabase 报错：'+r.error.message; return; }
+    if(!r.data){ cd.innerText='❌ 密码错误'; return; }
+    var role=r.data.role;
+    if(role==='admin'){
+      isAdmin=true;
+      cd.innerText='👑 管理员已登录';
+      $('adminPanel').style.display='block';
+      buildAdminBtns();refreshCk();initRoster();fillSelects();
+      $('attackGrade').value=fight.attack;$('defendGrade').value=fight.defend;
+      $('winnerGrade').value=fight.winner;$('peeGrade').value=fight.pee;
+      $('battleLocation').value=fight.location;
+      renderAdminWarEditor();
+      fillAdminWarSelects();
+      return;
+    }
+    var gi=parseInt(role.replace('grade',''));
+    currentIdx=gi;
+    var g=grades.find(function(x){return x.id===gi});
+    if(g) cd.innerText='✅ 已登录 '+g.name+'（龙头：'+g.leader+'）';
+    refreshCk();
+    $('shopPanel').style.display='block';
+    if(g) $('shopGradeName').textContent=g.name;
+    updateShop(gi);
+  }catch(e){
+    cd.innerText='❌ 异常：'+e.message;
+  }
+}
+
+function statHtml(g){
+  return '<span class="stat-item">👥 人数 <span class="count-badge" id="count-'+g.id+'">'+g.count+'</span></span>'+
+    '<span class="stat-item">⭐ 声望 '+g.reputation+'</span>'+
+    '<span class="stat-item">💰 钱 '+g.money+'</span>'+
+    '<span class="stat-item">🌶️ 辣片 '+(g.spicyCount||0)+'</span>'+
+    '<span class="stat-item">🍭 糖 '+(g.candyCount||0)+'</span>'+
+    '<span class="stat-item">🩹 贴 '+(g.tattooCount||0)+'</span>'+
+    '<span class="stat-item">🧑‍🤝‍🧑 小弟 '+(g.minions.length?g.minions.join(','):'无')+'</span>';
+}
+function renderAllGrades(){
+  var grid=$('gradeGrid');grid.innerHTML='';
+  grades.forEach(function(g){
+    var card=document.createElement('div');card.className='grade-card';
+    card.innerHTML='<div class="grade-title"><span>'+g.name+'</span><span class="leader-name">龙头：'+g.leader+'</span></div>'+
+      '<div class="stat-row">'+statHtml(g)+'</div>';
+    var btnRow=document.createElement('div');
+    btnRow.style.cssText='display:flex;flex-wrap:wrap;align-items:center;margin-top:8px;gap:8px';
+    var add=document.createElement('button');add.className='btn-small';add.textContent='➕ 增加1人';
+    add.onclick=async function(){
+      await sb.from('grades').update({count:g.count+1}).eq('id',g.id);
+      await loadAll();
+    };
+    var ck=document.createElement('button');ck.className='btn-small btn-checkin';ck.id='checkin-'+g.id;
+    updCk(ck,g);
+    ck.onclick=async function(){
+      if(currentIdx!==g.id){alert('❌ 请先登录对应年级。');return;}
+      if(g.nextCheckin>Date.now()){alert('⏳ 冷却中。');return;}
+      await sb.from('grades').update({count:g.count+150,next_checkin:Date.now()+86400000}).eq('id',g.id);
+      await loadAll();
+      alert('✅ 签到成功 +150人。');
+    };
+    btnRow.appendChild(add);btnRow.appendChild(ck);
+    card.appendChild(btnRow);grid.appendChild(card);
+  });
+}
+function updCk(btn,g){
+  if(g.nextCheckin>Date.now()){btn.disabled=true;btn.textContent='⏳ 冷却中';}
+  else{btn.disabled=false;btn.textContent='📅 签到 +150人';}
+}
+function refreshCk(){
+  grades.forEach(function(g){var b=$('checkin-'+g.id);if(b)updCk(b,g);});
+}
+
+function renderFight(){
+  $('attackDisplay').innerHTML='⚔️ 攻：'+fight.attack;
+  $('defendDisplay').innerHTML='🛡️ 守：'+fight.defend;
+  $('winnerDisplay').innerHTML='🏆 胜利：'+fight.winner;
+  $('peeDisplay').innerHTML='🚽 尿急：'+fight.pee;
+  $('locationDisplay').innerHTML='📍 地点：'+fight.location;
+}
+function fillSelects(){
+  ['attackGrade','defendGrade','winnerGrade','peeGrade'].forEach(function(id){
+    var s=$(id);if(!s)return;
+    var cur=s.value;
+    s.innerHTML='<option value="无">无</option>';
+    grades.forEach(function(g){
+      var o=document.createElement('option');o.value=g.name;o.textContent=g.name;s.appendChild(o);
+    });
+    if(cur && cur!=='无' && grades.some(function(g){return g.name===cur})) s.value=cur;
+  });
+}
+async function applyFight(){
+  var f={attack:$('attackGrade').value,defend:$('defendGrade').value,winner:$('winnerGrade').value,pee:$('peeGrade').value,location:$('battleLocation').value};
+  await sb.from('fight_state').update(f).eq('id',1);
+  await loadAll();
+  alert('✅ 已更新');
+}
+
+function renderLogs(){
+  var l=$('warLogList');if(!l)return;
+  if(!logs.length){l.innerHTML='<li class="war-log-empty">暂无宣战记录</li>';return;}
+  l.innerHTML=logs.map(function(w){
+    var t=w.t,pad=function(n){return n<10?'0'+n:''+n};
+    var ts=(t.getMonth()+1)+'/'+t.getDate()+' '+pad(t.getHours())+':'+pad(t.getMinutes())+':'+pad(t.getSeconds());
+    var wtag='';
+    if(w.winner==='attacker') wtag='<span class="winner-tag winner-attacker">攻方胜</span>';
+    else if(w.winner==='defender') wtag='<span class="winner-tag winner-defender">守方胜</span>';
+    else wtag='<span class="winner-tag winner-none">未定</span>';
+    return '<li>⚔️ <b>'+w.a+'</b> → <b>'+w.d+'</b> '+wtag+'<span class="war-time">'+ts+'</span></li>';
+  }).join('');
+}
+function renderAdminWarEditor(){
+  var ed=$('adminWarLogEditor');if(!ed)return;
+  if(!logs.length){ed.innerHTML='<div style="color:#927a66;font-size:14px;text-align:center;padding:8px">暂无宣战记录</div>';return;}
+  var html='';
+  logs.forEach(function(w,i){
+    var opts='<option value="">未定</option><option value="attacker"'+(w.winner==='attacker'?' selected':'')+'>攻方胜</option><option value="defender"'+(w.winner==='defender'?' selected':'')+'>守方胜</option>';
+    html+='<div class="admin-war-edit" style="margin-bottom:8px">'+
+      '<span style="font-size:14px"><b>'+w.a+'</b> → <b>'+w.d+'</b></span>'+
+      '<select id="winSel-'+i+'" onchange="setWinner('+i+')">'+opts+'</select>'+
+      '</div>';
+  });
+  ed.innerHTML=html;
+}
+async function setWinner(i){
+  var sel=$('winSel-'+i);if(!sel||!logs[i])return;
+  await sb.from('war_logs').update({winner:sel.value}).eq('id',logs[i].id);
+  logs[i].winner=sel.value;
+  renderLogs();
+  alert('✅ 已设置胜负');
+}
+
+function buildAdminBtns(){
+  var c=$('adminButtons');c.innerHTML='';
+  var cfgs=[
+    ['+100人','count',100,'people'],['+1声望','reputation',1,'rep'],
+    ['+10声望','reputation',10,'rep'],['+2钱','money',2,'money'],
+    ['-100人','count',-100,'negative'],['-1声望','reputation',-1,'negative'],
+    ['-10声望','reputation',-10,'negative'],['-2钱','money',-2,'negative']
+  ];
+  grades.forEach(function(g){
+    var lbl=document.createElement('span');
+    lbl.style.cssText='font-size:13px;color:#7d5f47;font-weight:600;margin:0 4px 0 10px';
+    lbl.textContent=g.name+':';c.appendChild(lbl);
+    cfgs.forEach(function(cf){
+      var b=document.createElement('button');b.className='admin-btn '+cf[3];b.textContent=cf[0];
+      b.onclick=async function(){
+        var upd={};
+        if(cf[1]==='count') upd.count=Math.max(0,g.count+cf[2]);
+        else if(cf[1]==='reputation') upd.reputation=Math.max(0,g.reputation+cf[2]);
+        else upd.money=Math.max(0,g.money+cf[2]);
+        await sb.from('grades').update(upd).eq('id',g.id);
+        await loadAll();
+      };
+      c.appendChild(b);
+    });
+  });
+}
+
+function loadRoster(){
+  var sel=$('rosterGradeSelect'),gi=parseInt(sel.value),g=grades.find(function(x){return x.id===gi}),ed=$('rosterEditor');
+  if(!g||!ed)return;
+  var mh=g.minions.length?g.minions.map(function(m,i){
+    return '<span class="minion-tag">'+m+'<span class="remove-minion" onclick="removeMinion('+gi+','+i+')">✕</span></span>';
+  }).join(''):'<span style="color:#927a66">无</span>';
+  ed.innerHTML='<div class="roster-row"><label>龙头：</label><input type="text" id="rLeader" value="'+g.leader+'"><button onclick="saveLeader('+gi+')">保存</button></div>'+
+    '<div class="roster-row" style="margin-top:6px"><label>小弟：</label><input type="text" id="rMinion" placeholder="输入名字" style="width:140px"><button onclick="addMinion('+gi+')">+ 添加</button></div>'+
+    '<div class="roster-row" style="margin-top:4px;flex-wrap:wrap"><label style="width:auto">当前小弟：</label><span>'+mh+'</span></div>';
+}
+async function saveLeader(gi){
+  var v=$('rLeader').value.trim();if(!v){alert('不能为空');return;}
+  await sb.from('grades').update({leader:v}).eq('id',gi);
+  await loadAll();loadRoster();alert('✅ 已更新龙头');
+}
+async function addMinion(gi){
+  var v=$('rMinion').value.trim();if(!v){alert('不能为空');return;}
+  var g=grades.find(function(x){return x.id===gi});
+  if(g.minions.indexOf(v)>-1){alert('已存在');return;}
+  await sb.from('grades').update({minions:g.minions.concat([v])}).eq('id',gi);
+  await loadAll();loadRoster();alert('✅ 已添加小弟');
+}
+async function removeMinion(gi,mi){
+  var g=grades.find(function(x){return x.id===gi});
+  var arr=g.minions.slice();arr.splice(mi,1);
+  await sb.from('grades').update({minions:arr}).eq('id',gi);
+  await loadAll();loadRoster();alert('✅ 已移除');
+}
+function initRoster(){
+  var sel=$('rosterGradeSelect');
+  if(sel) sel.value='0';
+  loadRoster();
+}
+
+function updateShop(gi){
+  var g=grades.find(function(x){return x.id===gi});if(!g)return;
+  $('inventorySpicy').textContent='库存：'+(g.spicyCount||0);
+  $('inventoryCandy').textContent='库存：'+(g.candyCount||0);
+  $('inventoryTattoo').textContent='库存：'+(g.tattooCount||0);
+  $('buySpicyBtn').disabled=g.money<2;
+  $('buyCandyBtn').disabled=g.money<1;
+  $('buyTattooBtn').disabled=g.money<1;
+  var sel=$('targetGradeSelect');
+  var cur=sel.value;
+  sel.innerHTML='<option value="">-- 选择目标年级 --</option>';
+  grades.forEach(function(gg){
+    if(gg.id!==gi){var o=document.createElement('option');o.value=gg.id;o.textContent=gg.name;sel.appendChild(o);}
+  });
+  if(cur && grades.some(function(gg){return gg.id===parseInt(cur) && gg.id!==gi})) sel.value=cur;
+  $('declareWarBtn').disabled=(g.spicyCount||0)<=0;
+}
+async function buyItem(type){
+  if(currentIdx===null||isAdmin){alert('请先登录年级');return;}
+  var g=grades.find(function(x){return x.id===currentIdx});
+  if(type==='spicy'){
+    if(g.money<2){alert('💰 余额不足2元');return;}
+    await sb.from('grades').update({money:g.money-2,spicy_count:(g.spicyCount||0)+1}).eq('id',g.id);
+  }else if(type==='candy'){
+    if(g.money<1){alert('💰 余额不足1元');return;}
+    await sb.from('grades').update({money:g.money-1,candy_count:(g.candyCount||0)+1}).eq('id',g.id);
+  }else if(type==='tattoo'){
+    if(g.money<1){alert('💰 余额不足1元');return;}
+    await sb.from('grades').update({money:g.money-1,tattoo_count:(g.tattooCount||0)+1}).eq('id',g.id);
+  }
+  await loadAll();
+  alert('✅ 购买成功');
+}
+async function declareWar(){
+  if(currentIdx===null&&!isAdmin){alert('请先登录年级或管理员');return;}
+  var g;
+  if(isAdmin) g=grades[0]; else g=grades.find(function(x){return x.id===currentIdx});
+  if(!g) return;
+  if((g.spicyCount||0)<=0){alert('❌ 没有大辣片');return;}
+  var t=$('targetGradeSelect').value;
+  if(t===''){alert('请选择目标');return;}
+  if(parseInt(t)===currentIdx){alert('❌ 不能对自己宣战');return;}
+  var def=grades.find(function(x){return x.id===parseInt(t)});
+  await sb.from('grades').update({spicy_count:g.spicyCount-1}).eq('id',g.id);
+  await sb.from('fight_state').update({attack:g.name,defend:def.name}).eq('id',1);
+  await sb.from('war_logs').insert({attacker:g.name,defender:def.name,winner:''});
+  await loadAll();
+  alert('⚔️ '+g.name+' 对 '+def.name+' 宣战成功！');
+}
+
+(function(){
+  var adminPanel=$('adminPanel');
+  if(adminPanel){
+    var h3=document.createElement('h3');h3.textContent='⚔️ 管理员快速宣战（需大辣片）';adminPanel.appendChild(h3);
+    var row=document.createElement('div');row.className='admin-row';
+    row.innerHTML='<label>攻方：</label><select id="adminWarAttacker"></select>'+
+      '<label>守方：</label><select id="adminWarDefender"></select>'+
+      '<button class="confirm-btn" onclick="adminQuickWar()">宣战</button>';
+    adminPanel.appendChild(row);
+  }
+})();
+function fillAdminWarSelects(){
+  ['adminWarAttacker','adminWarDefender'].forEach(function(id){
+    var s=$(id);if(!s)return;
+    var cur=s.value;
+    s.innerHTML='';
+    grades.forEach(function(g){var o=document.createElement('option');o.value=g.name;o.textContent=g.name;s.appendChild(o);});
+    if(cur && grades.some(function(g){return g.name===cur})) s.value=cur;
+  });
+}
+async function adminQuickWar(){
+  var a=$('adminWarAttacker').value,d=$('adminWarDefender').value;
+  if(a===d){alert('不能对自己宣战');return;}
+  var ga=grades.find(function(g){return g.name===a});
+  if(!ga){alert('攻方不存在');return;}
+  if((ga.spicyCount||0)<=0){alert('攻方没有大辣片');return;}
+  await sb.from('grades').update({spicy_count:ga.spicyCount-1}).eq('id',ga.id);
+  await sb.from('fight_state').update({attack:a,defend:d}).eq('id',1);
+  await sb.from('war_logs').insert({attacker:a,defender:d,winner:''});
+  await loadAll();
+  alert('⚔️ '+a+' 对 '+d+' 宣战成功！');
+  renderAdminWarEditor();
+}
+
+setInterval(refreshCk,1000);
+</script>
+</body>
+</html>
